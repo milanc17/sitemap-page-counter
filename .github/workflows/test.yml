@@ -1,0 +1,9 @@
+name: test
+on: [push, workflow_dispatch]
+jobs:
+  selftest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 count_pages.py --selftest
+      - run: python3 count_pages.py framer.com
